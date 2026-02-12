@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Una domanda per te...</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Usa min-height per permettere lo scroll se serve */
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            flex-direction: column;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden; /* Evita scroll orizzontale */
+            overflow-y: auto;   /* Permette scroll verticale se necessario */
+        }
+
+        .sopra-titolo {
+            font-size: 1.2rem; /* Leggermente ridotto */
+            color: #e91e63;
+            margin-bottom: -10px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2rem; /* Ridotto da 2.5 a 2 per gestire meglio lo spazio */
+            margin-bottom: 15px;
+            line-height: 1.3;
+            z-index: 1;
+            max-width: 800px; /* Evita che su PC diventi lunghissimo */
+        }
+
+        h2 {
+            color: #000000;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        /* Contenitore GIF Generico */
+        .gif-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Immagine singola iniziale */
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- STILE SPECIFICO PER LE GIF AFFIANCATE FINALI --- */
+        #success-screen .gif-container {
+            flex-direction: row; /* Forza la riga orizzontale */
+            gap: 10px; /* Spazio tra le due gif */
+        }
+
+        #success-screen .gif-container img {
+            width: 48%; /* Occupa poco meno della metà per stare affiancate */
+            max-width: 200px; /* Limite massimo su PC */
+            margin-bottom: 0; /* Rimuove margine extra sotto */
+            object-fit: cover; /* Mantiene le proporzioni */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            z-index: 100;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            z-index: 101;
+            transition: top 0.2s ease, left 0.2s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* --- OTTIMIZZAZIONE MOBILE ESTREMA --- */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem; /* Ancora più compatto su mobile */
+            }
+            h2 {
+                font-size: 1rem;
+            }
+            .sopra-titolo {
+                font-size: 1rem;
+            }
+            button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            /* Assicura che le gif stiano affiancate su schermi stretti */
+            #success-screen .gif-container img {
+                width: 45%; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-screen">
+        <p class="sopra-titolo">Una domanda...</p>
+        <h1>Francesca, vuoi essere il mio Valentine? 💖</h1>
+
+        <div class="gif-container">
+            <img src="https://media.tenor.com/EBV7OT7ACfwAAAAj/u-u-qua-qua-u-quaa.gif" alt="Cute GIF">
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="accetta()">Sì! 😍</button>
+            
+            <button id="noBtn" 
+                onclick="gestisciClickNo()" 
+                onmouseover="gestisciHoverNo()" 
+                ontouchstart="gestisciHoverNo()">No 😢</button>
+        </div>
+    </div>
+
+    <div id="success-screen" class="hidden">
+        <p class="sopra-titolo">Mattia Giosa's valentine 🙉</p> 
+        <h1>Eheh, sapevo che avresti detto di sì! 😂❤️</h1>
+        <h2>Alle 7:00pm, non un minuto di più, ci vediamo all'Empire State Building (scrivimi😂) </h2>
+        
+        <div class="gif-container">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXE1aWN5amxrODE3ODM2NnE5YnVvODBxNXB3ZDY1b2s0dGFsYmdvNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26xBvE6JDLgzKEZCo/giphy.gif" alt="Empire State Building">
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3hpaGhlNHk2NjYwMGVhdGI2OWEyZTV4bTM4N2p1bXVnaGZsc2xpbCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KEf7gXqvQ8B3SWnUid/giphy.gif" alt="Please">
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        const frasiNo = [
+            "No 😢",            
+            "Sei sicura? 🥺",   
+            "Guarda che chiamo Joe Goldberg 🔪", 
+            "Non hai altra scelta 😐", 
+            "Non hai altra scelta 😐"   
+        ];
+
+        function gestisciClickNo() {
+            clickCount++;
+            
+            let nuovaGrandezza = 1 + (clickCount * 0.4);
+            if(nuovaGrandezza > 2.5) nuovaGrandezza = 2.5;
+            
+            yesBtn.style.transform = `scale(${nuovaGrandezza})`;
+
+            if (clickCount < frasiNo.length) {
+                noBtn.innerText = frasiNo[clickCount];
+            }
+
+            if (clickCount >= 3) {
+                spostaNo();
+            }
+        }
+
+        function gestisciHoverNo() {
+            if (clickCount >= 3) {
+                spostaNo();
+            }
+        }
+
+        function spostaNo() {
+            noBtn.style.position = 'fixed';
+            
+            const margin = 20; 
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - margin;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - margin;
+            const yesRect = yesBtn.getBoundingClientRect();
+
+            let x, y;
+            let sovrapposto = true;
+            let tentativi = 0;
+
+            while (sovrapposto && tentativi < 50) {
+                x = margin + Math.random() * (maxWidth - margin);
+                y = margin + Math.random() * (maxHeight - margin);
+
+                const noLeft = x;
+                const noRight = x + noBtn.offsetWidth;
+                const noTop = y;
+                const noBottom = y + noBtn.offsetHeight;
+
+                if (noRight < yesRect.left || 
+                    noLeft > yesRect.right || 
+                    noBottom < yesRect.top || 
+                    noTop > yesRect.bottom) {
+                    sovrapposto = false;
+                }
+                tentativi++;
+            }
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function accetta() {
+            document.getElementById('main-screen').style.display = 'none';
+            // Imposta flex per il layout
+            document.getElementById('success-screen').style.display = 'flex';
+            document.getElementById('success-screen').style.flexDirection = 'column';
+            document.getElementById('success-screen').style.alignItems = 'center';
+            // Assicura che la schermata successiva permetta lo scroll se necessario
+            document.body.style.justifyContent = 'flex-start'; 
+            document.body.style.paddingTop = '50px'; // Dà un po' di aria in alto dopo il click
+            
+            document.body.style.backgroundColor = "#ffcdd2";
+        }
+    </script>
+</body>
+</html>
